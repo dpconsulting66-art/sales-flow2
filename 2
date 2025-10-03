@@ -1,0 +1,66 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+const steps = [
+  { title: "① アプローチ", desc: "顧客に初回アプローチを行う" },
+  { title: "② ヒアリング", desc: "課題やニーズをヒアリング" },
+  { title: "③ 提案", desc: "最適なソリューションを提案" },
+  { title: "④ クロージング", desc: "条件調整し契約を目指す" },
+  { title: "⑤ フォロー", desc: "契約後のアフターフォロー" },
+];
+
+export default function App() {
+  const [step, setStep] = useState(0);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-indigo-100 to-purple-200 flex flex-col items-center justify-center p-6">
+      <h1 className="text-4xl font-bold mb-6">営業フロー体験</h1>
+
+      <motion.div
+        key={step}
+        initial={{ opacity: 0, x: 100 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: -100 }}
+        transition={{ duration: 0.5 }}
+        className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md text-center"
+      >
+        <h2 className="text-2xl font-semibold mb-3">{steps[step].title}</h2>
+        <p className="text-gray-600">{steps[step].desc}</p>
+      </motion.div>
+
+      {/* progress bar */}
+      <div className="w-full max-w-md mt-6">
+        <div className="h-2 bg-gray-300 rounded-full">
+          <motion.div
+            className="h-2 bg-indigo-500 rounded-full"
+            initial={{ width: 0 }}
+            animate={{ width: `${((step + 1) / steps.length) * 100}%` }}
+            transition={{ duration: 0.5 }}
+          />
+        </div>
+      </div>
+
+      {/* buttons */}
+      <div className="flex gap-4 mt-6">
+        <button
+          onClick={() => setStep((prev) => Math.max(prev - 1, 0))}
+          className="px-4 py-2 rounded-lg bg-gray-300 hover:bg-gray-400"
+        >
+          戻る
+        </button>
+        {step < steps.length - 1 ? (
+          <button
+            onClick={() => setStep((prev) => prev + 1)}
+            className="px-4 py-2 rounded-lg bg-indigo-500 text-white hover:bg-indigo-600"
+          >
+            次へ
+          </button>
+        ) : (
+          <button className="px-4 py-2 rounded-lg bg-green-500 text-white hover:bg-green-600">
+            完了！
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
